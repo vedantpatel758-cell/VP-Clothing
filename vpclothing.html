@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">A
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VP Clothing — Contemporary Apparel & Essentials</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans for clean editorial look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#111111',
+                            charcoal: '#222222',
+                            stone: '#F5F5F4',
+                            sand: '#E7E5E4',
+                            muted: '#78716C'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar hiding for horizontal category pills on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Smooth image zoom transition */
+        .product-img-zoom {
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group:hover .product-img-zoom {
+            transform: scale(1.06);
+        }
+        /* Kinetic Welcome Entrance Animations */
+        @keyframes revealUp {
+            0% {
+                opacity: 0;
+                transform: translateY(28px);
+                letter-spacing: 0.25em;
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                letter-spacing: -0.03em;
+            }
+        }
+        @keyframes fadeInSlow {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .animate-kinetic-title {
+            animation: revealUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-welcome-sub {
+            opacity: 0;
+            animation: fadeInSlow 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+        }
+        .welcome-overlay-exit {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        /* Dynamic Modal Image Colorway Transition */
+        #modal-img {
+            transition: filter 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s ease;
+        }
+    </style>
+</head>
+<body class="bg-white text-brand-black font-sans antialiased selection:bg-brand-black selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- KINETIC LIVE DYNAMIC WELCOME ENTRANCE OVERLAY                         -->
+    <!-- ===================================================================== -->
+    <div id="welcome-overlay" class="fixed inset-0 z-50 bg-brand-black text-white flex flex-col justify-between p-6 sm:p-10 lg:p-14 transition-all duration-700 ease-in-out">
+        <!-- Top Live Studio Telemetry Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 text-[11px] sm:text-xs uppercase tracking-widest text-stone-400 border-b border-stone-800 pb-4">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-white font-medium">VP STUDIO LIVE</span>
+                <span class="hidden sm:inline text-stone-600">|</span>
+                <span id="welcome-live-datetime" class="font-mono text-stone-300">LOADING STUDIO CLOCK...</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span>COLLECTION AW / 26</span>
+                <span class="px-2 py-0.5 rounded-full bg-stone-900 border border-stone-700 text-stone-200 text-[10px]">20 PIECES AVAILABLE</span>
+            </div>
+        </div>
+
+        <!-- Center Kinetic Brand Reveal -->
+        <div class="my-auto max-w-4xl mx-auto text-center space-y-6 py-8">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-900/90 border border-stone-800 text-xs uppercase tracking-[0.2em] text-stone-300 animate-welcome-sub">
+                <span>Architectural Ready-To-Wear</span>
+            </div>
+
+            <div class="overflow-hidden">
+                <h1 class="text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight text-white animate-kinetic-title">
+                    VP CLOTHING
+                </h1>
+            </div>
+
+            <p id="welcome-greeting-text" class="text-sm sm:text-lg text-stone-400 max-w-xl mx-auto font-light leading-relaxed animate-welcome-sub">
+                Welcome to the Autumn / Winter '26 digital flagship. Heavyweight organic jerseys, Japanese selvedge denim, and weather-sealed outerwear.
+            </p>
+
+            <!-- Interactive Enter CTA & Live Auto-Progress -->
+            <div class="pt-4 flex flex-col items-center gap-4 animate-welcome-sub">
+                <button id="enter-store-btn" type="button" class="group inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-white text-brand-black text-xs sm:text-sm font-semibold uppercase tracking-widest hover:bg-stone-200 transition shadow-lg cursor-pointer">
+                    <span>Enter Flagship Store</span>
+                    <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                </button>
+
+                <!-- Auto-Transition Progress Indicator -->
+                <div class="w-48 sm:w-64 space-y-1.5">
+                    <div class="w-full h-0.5 bg-stone-800 rounded-full overflow-hidden">
+                        <div id="welcome-progress-bar" class="h-full bg-white transition-all duration-100 ease-linear" style="width: 0%"></div>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-widest text-stone-500">Auto-entering lookbook</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Editorial Ticker -->
+        <div class="flex items-center justify-between text-[11px] uppercase tracking-widest text-stone-500 border-t border-stone-800 pt-4">
+            <span>T-Shirts • Shirts • Hoodies • Pants • Jeans • Jackets</span>
+            <span class="hidden sm:inline">Complimentary Express Shipping Over $150</span>
+        </div>
+    </div>
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-brand-black text-white text-xs tracking-wide py-2.5 px-4 text-center font-medium">
+        COMPLIMENTARY EXPRESS SHIPPING ON ORDERS OVER $150 &nbsp;•&nbsp; AUTUMN / WINTER COLLECTION LIVE
+    </div>
+
+    <!-- Sticky Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                
+                <!-- Mobile Menu Button & Logo -->
+                <div class="flex items-center gap-3">
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="lg:hidden p-2 -ml-2 rounded-lg text-brand-black hover:bg-stone-100 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                    
+                    <!-- VP Clothing Minimalist Monogram + Wordmark -->
+                    <a href="#" onclick="resetFilters()" class="flex items-center gap-2.5 group">
+                        <div class="w-9 h-9 bg-brand-black text-white rounded-lg flex items-center justify-center font-bold tracking-tighter text-base group-hover:bg-neutral-800 transition">
+                            VP
+                        </div>
+                        <span class="text-lg sm:text-xl font-semibold tracking-tight text-brand-black">
+                            VP Clothing
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Desktop Category Links -->
+                <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2" id="desktop-nav">
+                    <!-- Populated via JS for active state sync -->
+                </nav>
+
+                <!-- Search Bar & Cart Trigger -->
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <!-- Live Search Input (Desktop & Tablet) -->
+                    <div class="relative hidden sm:block w-48 md:w-64">
+                        <input 
+                            type="text" 
+                            id="search-input-desktop"
+                            placeholder="Search apparel..." 
+                            class="w-full bg-stone-100 text-sm text-brand-black placeholder-stone-500 rounded-full pl-9 pr-8 py-2 border border-transparent focus:border-brand-black focus:bg-white focus:outline-none transition"
+                        >
+                        <svg class="w-4 h-4 text-stone-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <button id="clear-search-desktop" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-brand-black">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- Mobile Search Toggle Button -->
+                    <button id="mobile-search-toggle" aria-label="Toggle Search" class="sm:hidden p-2 rounded-full hover:bg-stone-100 text-brand-black transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Shopping Cart Button -->
+                    <button id="open-cart-btn" aria-label="Shopping Bag" class="relative p-2.5 rounded-full hover:bg-stone-100 text-brand-black transition flex items-center gap-1.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-semibold bg-brand-black text-white rounded-full transition-transform duration-200">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Collapsible Search Bar -->
+            <div id="mobile-search-bar" class="hidden sm:hidden pb-3">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="search-input-mobile"
+                        placeholder="Search t-shirts, hoodies, jackets..." 
+                        class="w-full bg-stone-100 text-sm text-brand-black placeholder-stone-500 rounded-full pl-9 pr-4 py-2 border border-stone-200 focus:border-brand-black focus:bg-white focus:outline-none"
+                    >
+                    <svg class="w-4 h-4 text-stone-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-down Navigation Menu -->
+        <div id="mobile-nav-drawer" class="hidden lg:hidden bg-white border-t border-stone-200 px-4 py-4 space-y-1 shadow-lg">
+            <!-- Populated via JS -->
+        </div>
+    </header>
+
+    <!-- Editorial Hero Banner -->
+    <section class="relative bg-stone-100 overflow-hidden border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Left Editorial Copy -->
+                <div class="lg:col-span-6 space-y-6 text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-stone-200 text-xs font-medium uppercase tracking-widest text-stone-700">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-black"></span>
+                        Essentials &amp; Outerwear '26
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-brand-black leading-[1.08]">
+                        Architectural Silhouettes for Everyday Uniforms.
+                    </h1>
+                    <p class="text-base sm:text-lg text-stone-600 max-w-xl leading-relaxed font-normal">
+                        Crafted from heavyweight organic cottons, Japanese selvedge denim, and weather-resistant technical weaves. Engineered for longevity and effortless layering.
+                    </p>
+                    <div class="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
+                        <a href="#catalog-section" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-brand-black text-white text-sm font-medium hover:bg-neutral-800 transition shadow-sm">
+                            Shop Collection
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </a>
+                        <button onclick="selectCategoryAndScroll('Jackets')" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-white text-brand-black border border-stone-300 text-sm font-medium hover:border-brand-black transition">
+                            Explore Outerwear
+                        </button>
+                    </div>
+                    
+                    <!-- Key Brand Pillars -->
+                    <div class="pt-6 border-t border-stone-200/80 grid grid-cols-3 gap-4 max-w-md">
+                        <div>
+                            <p class="text-xs text-stone-500 uppercase tracking-wider">Fabrication</p>
+                            <p class="text-sm font-medium text-brand-black mt-0.5">480 GSM Fleece</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-stone-500 uppercase tracking-wider">Denim</p>
+                            <p class="text-sm font-medium text-brand-black mt-0.5">14oz Raw Selvedge</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-stone-500 uppercase tracking-wider">Returns</p>
+                            <p class="text-sm font-medium text-brand-black mt-0.5">30-Day Complimentary</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Lookbook Grid -->
+                <div class="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
+                    <div class="space-y-3 sm:space-y-4">
+                        <div class="relative rounded-2xl overflow-hidden bg-stone-200 aspect-[4/5] shadow-sm group cursor-pointer" onclick="openProductModal(13)">
+                            <img 
+                                src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80" 
+                                alt="VP Technical Bomber Jacket" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x750/262626/FFFFFF?text=VP+Outerwear';"
+                                class="w-full h-full object-cover object-center product-img-zoom"
+                            >
+                            <div class="absolute bottom-3 left-3 right-3 bg-white/90 backdrop-blur-sm px-3 py-2 rounded-xl flex items-center justify-between">
+                                <span class="text-xs font-medium text-brand-black">Technical Harrington</span>
+                                <span class="text-xs font-semibold text-brand-black">$185</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-3 sm:space-y-4 pt-6 sm:pt-10">
+                        <div class="relative rounded-2xl overflow-hidden bg-stone-200 aspect-[4/5] shadow-sm group cursor-pointer" onclick="openProductModal(5)">
+                            <img 
+                                src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80" 
+                                alt="VP Heavyweight Hoodie" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x750/404040/FFFFFF?text=VP+Heavyweight+Hoodie';"
+                                class="w-full h-full object-cover object-center product-img-zoom"
+                            >
+                            <div class="absolute bottom-3 left-3 right-3 bg-white/90 backdrop-blur-sm px-3 py-2 rounded-xl flex items-center justify-between">
+                                <span class="text-xs font-medium text-brand-black">Boxy Studio Hoodie</span>
+                                <span class="text-xs font-semibold text-brand-black">$115</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Product Catalog Section -->
+    <main id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        
+        <!-- Catalog Header & Controls -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-stone-200">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-brand-black">Curated Collection</h2>
+                <p id="results-count" class="text-sm text-stone-500 mt-1">Showing 14 pieces across all categories</p>
+            </div>
+
+            <!-- Category Filter Pills & Sort Dropdown -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+                <!-- Category Tabs -->
+                <div id="category-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Sort Selector -->
+                <div class="relative shrink-0">
+                    <label for="sort-select" class="sr-only">Sort products</label>
+                    <select id="sort-select" class="w-full sm:w-auto appearance-none bg-stone-100 hover:bg-stone-200/70 text-brand-black text-sm font-medium rounded-full pl-4 pr-10 py-2.5 border border-stone-200 focus:outline-none focus:border-brand-black cursor-pointer transition">
+                        <option value="featured">Sort: Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                    </select>
+                    <svg class="w-4 h-4 text-stone-600 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+            <!-- Product Cards injected dynamically via JavaScript -->
+        </div>
+
+        <!-- Empty Search/Filter State -->
+        <div id="empty-state" class="hidden py-20 text-center max-w-md mx-auto">
+            <div class="w-14 h-14 bg-stone-100 rounded-full flex items-center justify-center mx-auto mb-4 text-stone-500">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-brand-black">No matching apparel found</h3>
+            <p class="text-sm text-stone-500 mt-1">Try adjusting your search keywords or resetting the active category filter.</p>
+            <button onclick="resetFilters()" class="mt-5 px-5 py-2.5 bg-brand-black text-white text-sm font-medium rounded-full hover:bg-neutral-800 transition">
+                Reset All Filters
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Editorial Brand Footer -->
+    <footer class="bg-stone-950 text-stone-300 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-stone-800">
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 bg-white text-brand-black rounded-lg flex items-center justify-center font-bold tracking-tighter text-sm">
+                            VP
+                        </div>
+                        <span class="text-lg font-semibold tracking-tight text-white">VP Clothing</span>
+                    </div>
+                    <p class="text-sm text-stone-400 max-w-sm leading-relaxed">
+                        Modern wardrobe staples designed with precision tailoring, elevated textiles, and timeless monochrome restraint.
+                    </p>
+                </div>
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-white">Collections</h4>
+                    <ul class="space-y-2 text-sm text-stone-400">
+                        <li><button onclick="selectCategoryAndScroll('T-Shirts')" class="hover:text-white transition">T-Shirts</button></li>
+                        <li><button onclick="selectCategoryAndScroll('Shirts')" class="hover:text-white transition">Shirts</button></li>
+                        <li><button onclick="selectCategoryAndScroll('Hoodies')" class="hover:text-white transition">Hoodies</button></li>
+                        <li><button onclick="selectCategoryAndScroll('Jackets')" class="hover:text-white transition">Jackets</button></li>
+                    </ul>
+                </div>
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-white">Bottoms</h4>
+                    <ul class="space-y-2 text-sm text-stone-400">
+                        <li><button onclick="selectCategoryAndScroll('Pants')" class="hover:text-white transition">Tailored Pants</button></li>
+                        <li><button onclick="selectCategoryAndScroll('Jeans')" class="hover:text-white transition">Selvedge Jeans</button></li>
+                        <li><button onclick="selectCategoryAndScroll('All')" class="hover:text-white transition">Full Catalog</button></li>
+                    </ul>
+                </div>
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-white">Client Services</h4>
+                    <p class="text-sm text-stone-400">Free express shipping on orders over $150. Complimentary 30-day returns &amp; exchanges.</p>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+                <p>&copy; 2026 VP Clothing Studio. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <span>Privacy Policy</span>
+                    <span>Terms of Service</span>
+                    <span>Size Guide</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE PRODUCT DETAIL MODAL                                      -->
+    <!-- ===================================================================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div id="modal-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"></div>
+
+        <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+            <div class="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden border border-stone-200 transform transition-all">
+                
+                <!-- Close Button -->
+                <button id="close-modal-btn" aria-label="Close modal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-stone-100 text-brand-black flex items-center justify-center shadow-sm border border-stone-200 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+
+                <div class="grid grid-cols-1 md:grid-cols-12">
+                    <!-- Left Product Image -->
+                    <div class="md:col-span-6 bg-stone-100 relative aspect-[4/5] md:aspect-auto overflow-hidden">
+                        <img id="modal-img" src="" alt="" class="w-full h-full object-cover object-center">
+                        <div id="modal-color-tint" class="absolute inset-0 pointer-events-none mix-blend-multiply opacity-0 transition-opacity duration-300"></div>
+                        <span id="modal-badge" class="hidden absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-brand-black text-white"></span>
+                        <span id="modal-color-pill" class="absolute bottom-4 left-4 px-3 py-1.5 rounded-full text-xs font-medium bg-white/90 backdrop-blur-xs text-brand-black border border-stone-200/80 shadow-xs flex items-center gap-2">
+                            <span id="modal-color-pill-dot" class="w-2.5 h-2.5 rounded-full border border-stone-400"></span>
+                            <span id="modal-color-pill-text">Colorway</span>
+                        </span>
+                    </div>
+
+                    <!-- Right Product Specifications & Controls -->
+                    <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div>
+                                <p id="modal-category" class="text-xs font-semibold uppercase tracking-widest text-stone-500"></p>
+                                <h3 id="modal-title" class="text-2xl font-semibold text-brand-black mt-1"></h3>
+                                <p id="modal-price" class="text-xl font-medium text-brand-black mt-2"></p>
+                            </div>
+
+                            <p id="modal-description" class="text-sm text-stone-600 leading-relaxed"></p>
+
+                            <!-- Fabric & Fit Specs -->
+                            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200/80 space-y-1.5 text-xs text-stone-600">
+                                <div class="flex justify-between">
+                                    <span class="font-medium text-brand-black">Composition:</span>
+                                    <span id="modal-fabric"></span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-medium text-brand-black">Silhouette:</span>
+                                    <span id="modal-fit"></span>
+                                </div>
+                            </div>
+
+                            <!-- Color Selector -->
+                            <div class="pt-1">
+                                <div class="flex items-center justify-between text-xs mb-2">
+                                    <span class="font-semibold uppercase tracking-wider text-brand-black">Color</span>
+                                    <span id="modal-selected-color-name" class="text-stone-600 font-medium"></span>
+                                </div>
+                                <div id="modal-colors" class="flex items-center gap-2.5">
+                                    <!-- Color Swatches injected via JS -->
+                                </div>
+                            </div>
+
+                            <!-- Size Selector -->
+                            <div class="pt-1">
+                                <div class="flex items-center justify-between text-xs mb-2">
+                                    <span class="font-semibold uppercase tracking-wider text-brand-black">Select Size</span>
+                                    <span class="text-stone-500">True to size</span>
+                                </div>
+                                <div id="modal-sizes" class="grid grid-cols-5 gap-2">
+                                    <!-- Size buttons injected via JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quantity + Add to Cart Action Row -->
+                        <div class="pt-4 border-t border-stone-200 flex items-center gap-3">
+                            <!-- Quantity Stepper -->
+                            <div class="flex items-center border border-stone-300 rounded-full h-12 px-2">
+                                <button type="button" id="modal-qty-dec" class="w-8 h-8 flex items-center justify-center text-stone-600 hover:text-brand-black rounded-full hover:bg-stone-100 transition font-medium">−</button>
+                                <span id="modal-qty-val" class="w-8 text-center text-sm font-semibold text-brand-black select-none">1</span>
+                                <button type="button" id="modal-qty-inc" class="w-8 h-8 flex items-center justify-center text-stone-600 hover:text-brand-black rounded-full hover:bg-stone-100 transition font-medium">+</button>
+                            </div>
+
+                            <!-- Add to Cart CTA -->
+                            <button type="button" id="modal-add-to-cart-btn" class="flex-1 h-12 bg-brand-black hover:bg-neutral-800 text-white text-sm font-medium rounded-full px-6 flex items-center justify-center gap-2 transition shadow-sm cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                                </svg>
+                                <span>Add to Bag</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE-OVER SHOPPING CART DRAWER                                       -->
+    <!-- ===================================================================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div id="cart-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity"></div>
+
+        <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col justify-between h-full">
+                
+                <!-- Drawer Header & Free Shipping Bar -->
+                <div class="px-6 pt-6 pb-4 border-b border-stone-200">
+                    <div class="flex items-center justify-between">
+                        <h2 id="slide-over-title" class="text-lg font-semibold text-brand-black flex items-center gap-2">
+                            Shopping Bag
+                            <span id="drawer-count-label" class="text-xs font-medium text-stone-500">(0 items)</span>
+                        </h2>
+                        <button id="close-cart-btn" aria-label="Close bag" class="p-2 -mr-2 rounded-full text-stone-500 hover:text-brand-black hover:bg-stone-100 transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Free Shipping Progress Indicator -->
+                    <div class="mt-4 bg-stone-50 p-3 rounded-xl border border-stone-200/80">
+                        <p id="shipping-status-text" class="text-xs font-medium text-brand-black mb-2">
+                            Add $150.00 more for complimentary express shipping
+                        </p>
+                        <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
+                            <div id="shipping-progress-bar" class="h-full bg-brand-black transition-all duration-300 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cart Items List -->
+                <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-4 divide-y divide-stone-200">
+                    <!-- Dynamic Cart Items injected here -->
+                </div>
+
+                <!-- Cart Footer & Checkout Action -->
+                <div id="cart-footer" class="border-t border-stone-200 p-6 bg-stone-50/70 space-y-4">
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between text-stone-600">
+                            <span>Subtotal</span>
+                            <span id="cart-subtotal" class="font-medium text-brand-black">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-stone-600">
+                            <span>Estimated Shipping</span>
+                            <span id="cart-shipping" class="font-medium text-brand-black">$12.00</span>
+                        </div>
+                        <div class="flex justify-between text-base font-semibold text-brand-black pt-2 border-t border-stone-200">
+                            <span>Total</span>
+                            <span id="cart-total">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button id="checkout-btn" class="w-full py-3.5 px-6 bg-brand-black hover:bg-neutral-800 disabled:bg-stone-300 disabled:cursor-not-allowed text-white text-sm font-medium rounded-full transition shadow-sm flex items-center justify-center gap-2">
+                        <span>Proceed to Checkout</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SIMULATED CHECKOUT CONFIRMATION MODAL                                 -->
+    <!-- ===================================================================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-black/60 backdrop-blur-xs"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-md bg-white rounded-2xl p-6 sm:p-8 shadow-2xl border border-stone-200 text-center space-y-5">
+                <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-stone-500">Order Confirmed</p>
+                    <h3 class="text-2xl font-semibold text-brand-black">Thank you for shopping with VP Clothing</h3>
+                    <p id="order-confirmation-details" class="text-sm text-stone-600 leading-relaxed">
+                        Your order <span class="font-semibold text-brand-black">#VP-84920</span> has been received and is being prepared at our studio.
+                    </p>
+                </div>
+                <div class="bg-stone-50 rounded-xl p-4 border border-stone-200 text-left text-xs space-y-1.5 text-stone-600">
+                    <div class="flex justify-between">
+                        <span>Estimated Delivery:</span>
+                        <span class="font-medium text-brand-black">2–4 Business Days</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Amount Charged:</span>
+                        <span id="checkout-paid-total" class="font-semibold text-brand-black">$0.00</span>
+                    </div>
+                </div>
+                <button id="close-checkout-modal-btn" class="w-full py-3 bg-brand-black hover:bg-neutral-800 text-white text-sm font-medium rounded-full transition">
+                    Continue Exploring
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subtle Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <div class="bg-brand-black text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-lg flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="toast-message">Added to your bag</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- APPLICATION LOGIC & CURATED PRODUCT CATALOG                           -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * Curated VP Clothing Catalog Data (20 items across all 6 categories with multi-color options)
+         */
+        const PRODUCTS = [
+            // --- T-SHIRTS (3 Items) ---
+            {
+                id: 1,
+                title: "Heavyweight Boxy Studio Tee",
+                category: "T-Shirts",
+                price: 48,
+                badge: "Bestseller",
+                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+                description: "Cut from custom-milled 280 GSM combed organic cotton jersey with a slightly dropped shoulder and structured high-ribbed collar.",
+                fabric: "100% Organic Cotton (280 GSM)",
+                fit: "Relaxed Boxy Fit",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                colors: [
+                    { name: "Chalk White", hex: "#F5F5F4", filter: "brightness(1.03) contrast(1.02)", tint: "rgba(245,245,244,0)" },
+                    { name: "Obsidian Black", hex: "#171717", filter: "brightness(0.32) contrast(1.25) saturate(0.2)", tint: "rgba(17,17,17,0.35)" },
+                    { name: "Washed Slate", hex: "#57534E", filter: "brightness(0.65) contrast(1.1) saturate(0.4)", tint: "rgba(87,83,78,0.22)" },
+                    { name: "Sage Moss", hex: "#6B7F6A", filter: "brightness(0.86) sepia(0.25) hue-rotate(65deg) saturate(1.2)", tint: "rgba(107,127,106,0.25)" }
+                ]
+            },
+            {
+                id: 2,
+                title: "Supima Essential Crewneck Tee",
+                category: "T-Shirts",
+                price: 42,
+                badge: null,
+                image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80",
+                description: "Ultra-soft everyday staple crafted from long-staple Supima cotton for superior color retention and breathable drape.",
+                fabric: "100% Supima Cotton (210 GSM)",
+                fit: "Tailored Regular Fit",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                colors: [
+                    { name: "Charcoal", hex: "#262626", filter: "none", tint: "rgba(0,0,0,0)" },
+                    { name: "Sandstone", hex: "#D6D3D1", filter: "brightness(1.45) contrast(0.9) sepia(0.15)", tint: "rgba(214,211,209,0.25)" },
+                    { name: "Olive Drab", hex: "#4D5D53", filter: "brightness(1.1) sepia(0.35) hue-rotate(55deg)", tint: "rgba(77,93,83,0.3)" },
+                    { name: "Deep Navy", hex: "#1E293B", filter: "brightness(1.05) sepia(0.3) hue-rotate(185deg) saturate(1.4)", tint: "rgba(30,41,59,0.28)" }
+                ]
+            },
+            {
+                id: 15,
+                title: "Garment-Dyed Mockneck Long Sleeve",
+                category: "T-Shirts",
+                price: 58,
+                badge: "New Arrival",
+                image: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80",
+                description: "Elevated mid-weight jersey long-sleeve featuring a refined 1.5-inch mock collar and ribbed cuffs for clean under-jacket layering.",
+                fabric: "100% Ring-Spun Cotton (250 GSM)",
+                fit: "Relaxed Fit",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                colors: [
+                    { name: "Pitch Black", hex: "#141414", filter: "none", tint: "rgba(0,0,0,0)" },
+                    { name: "Warm Ecru", hex: "#EAE6DF", filter: "brightness(1.55) contrast(0.88) sepia(0.18)", tint: "rgba(234,230,223,0.25)" },
+                    { name: "Terracotta Clay", hex: "#9A4E3A", filter: "brightness(1.2) sepia(0.55) hue-rotate(-15deg) saturate(1.5)", tint: "rgba(154,78,58,0.32)" }
+                ]
+            },
+
+            // --- SHIRTS (3 Items) ---
+            {
+                id: 3,
+                title: "Brushed Oxford Button-Down Shirt",
+                category: "Shirts",
+                price: 88,
+                badge: "New Arrival",
+                image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80",
+                description: "Garment-washed Japanese cotton oxford featuring mother-of-pearl buttons, a single chest patch pocket, and subtle curved hem.",
+                fabric: "100% Japanese Cotton Oxford",
+                fit: "Modern Tailored Fit",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                colors: [
+                    { name: "Sky Blue", hex: "#93C5FD", filter: "none", tint: "rgba(0,0,0,0)" },
+                    { name: "Crisp White", hex: "#FFFFFF", filter: "brightness(1.12) saturate(0.15) contrast(1.05)", tint: "rgba(255,255,255,0.15)" },
+                    { name: "Charcoal Stripe", hex: "#404040", filter: "brightness(0.62) saturate(0.2) contrast(1.18)", tint: "rgba(64,64,64,0.28)" },
+                    { name: "Pale Sage", hex: "#A7B8A8", filter: "hue-rotate(-75deg) saturate(0.75) brightness(0.98)", tint: "rgba(167,184,168,0.2)" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Relaxed Poplin Overshirt",
+                category: "Shirts",
+                price: 96,
+                badge: null,
+                image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80",
+                description: "Versatile mid-weight cotton poplin overshirt designed to wear solo or layered open over heavyweight tees.",
+                fabric: "100% Crisp Cotton Poplin",
+                fit: "Relaxed Layering Fit",
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Crisp Optic", hex: "#F8FAFC", filter: "none", tint: "rgba(0,0,0,0)" },
+                    { name: "Espresso", hex: "#3E2723", filter: "brightness(0.45) sepia(0.45) contrast(1.2)", tint: "rgba(62,39,35,0.35)" },
+                    { name: "Stone Taupe", hex: "#A89F91", filter: "brightness(0.84) sepia(0.25)", tint: "rgba(168,159,145,0.22)" }
+                ]
+            },
+            {
+                id: 16,
+                title: "Tencel Fluid Camp Collar Shirt",
+                category: "Shirts",
+                price: 92,
+                badge: "Editorial Pick",
+                image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=80",
+                description: "Silky, breathable Tencel-lyocell weave tailored with an open resort camp collar, straight hem, and tonal corozo nut buttons.",
+                fabric: "65% Tencel™ Lyocell, 35% Organic Cotton",
+                fit: "Relaxed Drape Fit",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                colors: [
+                    { name: "Ivory Cream", hex: "#F5F2EB", filter: "none", tint: "rgba(0,0,0,0)" },
+                    { name: "Midnight Ink", hex: "#1E293B", filter: "brightness(0.38) saturate(0.5) hue-rotate(190deg) contrast(1.22)", tint: "rgba(30,41,59,0.32)" },
+                    { name: "Dusted Olive", hex: "#5C6650", filter: "brightness(0.72) sepia(0.35) hue-rotate(50deg)", tint: "rgba(92,102,80,0.25)" }
+                ]
+            },
+
+            // --- HOODIES (3 Items) ---
+            {
+                id: 5,
+                title: "480 GSM Cross-Grain Studio Hoodie",
+                category: "Hoodies",
+                price: 115,
+                badge: "Bestseller",
+                image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+                description: "Engineered with reverse-weave French terry to prevent vertical shrinkage. Features a double-lined structured hood without drawstrings.",
+                fabric: "100% Heavyweight French Terry (480 GSM)",
+                fit: "Boxy Cropped Fit",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                colors: [
+                    { name: "Heather Ash", hex: "#D4D4D8", filter: "none", tint: "rgba(0,0,0,0)" },
+                    { name: "Pitch Black", hex: "#111111", filter: "brightness(0.35) contrast(1.28) saturate(0.2)", tint: "rgba(17,17,17,0.38)" },
+                    { name: "Warm Taupe", hex: "#8C8275", filter: "brightness(0.82) sepia(0.28) saturate(1.1)", tint: "rgba(140,130,117,0.24)" },
+                    { name: "Forest Pine", hex: "#2D4236", filter: "brightness(0.55) sepia(0.4) hue-rotate(85deg) saturate(1.35)", tint: "rgba(45,66,54,0.32)" }
+                ]
+            },
+            {
+                id: 6,
+                title: "Garment-Dyed Zip Fleece Hoodie",
+                category: "Hoodies",
+                price: 124,
+                badge: "New Arrival",
+                image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=800&q=80",
+                description: "Finished with a two-way brushed silver Riri zipper and pigment-dyed wash for subtle tonal highs and lows along the seams.",
+                fabric: "100% Loopback Cotton Fleece",
+                fit: "Relaxed Fit",
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Oatmeal", hex: "#E5E0D8", filter: "none", tint: "rgba(0,0,0,0)" },
+                    { name: "Washed Onyx", hex: "#27272A", filter: "brightness(0.36) contrast(1.25) saturate(0.2)", tint: "rgba(39,39,42,0.35)" },
+                    { name: "Slate Blue", hex: "#475569", filter: "brightness(0.65) sepia(0.3) hue-rotate(175deg) saturate(1.3)", tint: "rgba(71,85,105,0.28)" }
+                ]
+            },
+            {
+                id: 17,
+                title: "Brushed Waffle-Knit Half-Zip Pullover",
+                category: "Hoodies",
+                price: 132,
+                badge: null,
+                image: "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=800&q=80",
+                description: "Textural thermal waffle-knit fleece with a sculptural funnel-neck hood and matte gunmetal quarter-zip placket.",
+                fabric: "100% Heavy Cotton Waffle (440 GSM)",
+                fit: "Oversized Drop-Shoulder Fit",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                colors: [
+                    { name: "Charcoal Smoke", hex: "#3F3F46", filter: "none", tint: "rgba(0,0,0,0)" },
+                    { name: "Bone White", hex: "#F5F5F0", filter: "brightness(1.4) contrast(0.92)", tint: "rgba(245,245,240,0.2)" },
+                    { name: "Espresso Bean", hex: "#4A3525", filter: "brightness(0.85) sepia(0.45) saturate(1.2)", tint: "rgba(74,53,37,0.25)" }
+                ]
+            },
+
+            // --- PANTS (4 Items) ---
+            {
+                id: 7,
+                title: "Pleated Wide-Leg Trouser",
+                category: "Pants",
+                price: 130,
+                badge: "Editorial Pick",
+                image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80",
+                description: "Fluid drape meets architectural tailoring. Double front pleats, side adjusters, and a clean full-length break.",
+                fabric: "68% Recycled Wool, 32% Viscose",
+                fit: "Wide Straight Leg",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                colors: [
+                    { name: "Charcoal Melange", hex: "#3F3F46", filter: "none", tint: "rgba(0,0,0,0)" },
+                    { name: "Warm Stone", hex: "#D6CFC7", filter: "brightness(1.32) contrast(0.92) sepia(0.18)", tint: "rgba(214,207,199,0.22)" },
+                    { name: "Obsidian Black", hex: "#111111", filter: "brightness(0.55) contrast(1.25)", tint: "rgba(17,17,17,0.3)" }
+                ]
+            },
+            {
+                id: 8,
+                title: "Tapered Twill Chino Pant",
+                category: "Pants",
+                price: 105,
+                badge: null,
+                image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=80",
+                description: "Constructed from tightly woven Italian stretch-cotton gabardine with clean welt back pockets and a refined ankle taper.",
+                fabric: "98% Cotton, 2% Elastane Twill",
+                fit: "Slim Tapered Fit",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                colors: [
+                    { name: "Sand Khaki", hex: "#C2B280", filter: "none", tint: "rgba(0,0,0,0)" },
+                    { name: "Midnight Navy", hex: "#1E293B", filter: "brightness(0.45) sepia(0.35) hue-rotate(185deg) contrast(1.2)", tint: "rgba(30,41,59,0.34)" },
+                    { name: "Jet Black", hex: "#111111", filter: "brightness(0.35) saturate(0.15) contrast(1.25)", tint: "rgba(17,17,17,0.36)" },
+                    { name: "Olive Leaf", hex: "#556B2F", filter: "brightness(0.75) hue-rotate(42deg) saturate(1.15)", tint: "rgba(85,107,47,0.24)" }
+                ]
+            },
+            {
+                id: 9,
+                title: "Articulated Ripstop Cargo Pant",
+                category: "Pants",
+                price: 128,
+                badge: null,
+                image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80",
+                description: "Utilitarian silhouette crafted from crisp cotton-nylon ripstop with concealed gusset pockets and adjustable ankle drawcords.",
+                fabric: "70% Cotton, 30% Nylon Ripstop",
+                fit: "Relaxed Straight Fit",
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Carbon Black", hex: "#222222", filter: "none", tint: "rgba(0,0,0,0)" },
+                    { name: "Forest Olive", hex: "#3B4A3E", filter: "brightness(1.12) sepia(0.35) hue-rotate(70deg) saturate(1.25)", tint: "rgba(59,74,62,0.28)" },
+                    { name: "Desert Sand", hex: "#C8B89D", filter: "brightness(1.48) sepia(0.28) contrast(0.92)", tint: "rgba(200,184,157,0.25)" }
+                ]
+            },
+            {
+                id: 18,
+                title: "Heavy Fleece Relaxed Lounge Trouser",
+                category: "Pants",
+                price: 98,
+                badge: "New Arrival",
+                image: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=800&q=80",
+                description: "Tailored sweatpant crafted from 460 GSM organic loopback cotton with pintuck front seams and concealed elastic cuffs.",
+                fabric: "100% Organic Cotton Fleece (460 GSM)",
+                fit: "Relaxed Tapered Fit",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                colors: [
+                    { name: "Heather Grey", hex: "#A1A1AA", filter: "none", tint: "rgba(0,0,0,0)" },
+                    { name: "Noir Black", hex: "#18181B", filter: "brightness(0.38) contrast(1.25)", tint: "rgba(24,24,27,0.34)" },
+                    { name: "Espresso", hex: "#44342B", filter: "brightness(0.65) sepia(0.4) saturate(1.2)", tint: "rgba(68,52,43,0.28)" }
+                ]
+            },
+
+            // --- JEANS (3 Items) ---
+            {
+                id: 10,
+                title: "14oz Japanese Selvedge Straight Jean",
+                category: "Jeans",
+                price: 155,
+                badge: "Bestseller",
+                image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80",
+                description: "Woven on vintage shuttle looms in Okayama. Features a classic mid-rise, button fly, and custom copper rivets.",
+                fabric: "100% Cotton Red-Line Selvedge (14oz)",
+                fit: "Classic Straight Leg",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                colors: [
+                    { name: "Raw Indigo", hex: "#1E3A5F", filter: "none", tint: "rgba(0,0,0,0)" },
+                    { name: "Washed Black", hex: "#292524", filter: "brightness(0.55) saturate(0.15) contrast(1.22)", tint: "rgba(41,37,36,0.32)" },
+                    { name: "Rinse Blue", hex: "#2B4C7E", filter: "brightness(1.12) saturate(1.15)", tint: "rgba(43,76,126,0.18)" }
+                ]
+            },
+            {
+                id: 11,
+                title: "Vintage Wash Relaxed Denim",
+                category: "Jeans",
+                price: 142,
+                badge: "New Arrival",
+                image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80",
+                description: "Enzyme-washed 13.5oz organic denim offering an authentic broken-in feel from day one with subtle whiskering.",
+                fabric: "100% Organic Cotton Denim",
+                fit: "Relaxed Tapered Fit",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                colors: [
+                    { name: "Faded Stone Blue", hex: "#7FA1C3", filter: "none", tint: "rgba(0,0,0,0)" },
+                    { name: "Ecru Denim", hex: "#EFECE6", filter: "brightness(1.28) saturate(0.2) sepia(0.18)", tint: "rgba(239,236,230,0.22)" },
+                    { name: "Aged Charcoal", hex: "#3F3F46", filter: "brightness(0.52) saturate(0.15) contrast(1.2)", tint: "rgba(63,63,70,0.32)" }
+                ]
+            },
+            {
+                id: 19,
+                title: "Double-Knee Carpenter Denim",
+                category: "Jeans",
+                price: 162,
+                badge: null,
+                image: "https://images.unsplash.com/photo-1582552938357-32b906df40cb?auto=format&fit=crop&w=800&q=80",
+                description: "Workwear-inspired 14.5oz bull denim reinforced with articulated double-knee panels, triple-stitched seams, and utility loop.",
+                fabric: "100% Heavyweight Bull Denim (14.5oz)",
+                fit: "Loose Straight Leg",
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Vintage Indigo", hex: "#3B5978", filter: "none", tint: "rgba(0,0,0,0)" },
+                    { name: "Natural Canvas", hex: "#E6DFD3", filter: "brightness(1.35) saturate(0.25) sepia(0.22)", tint: "rgba(230,223,211,0.24)" },
+                    { name: "Washed Pitch", hex: "#262626", filter: "brightness(0.48) saturate(0.1) contrast(1.24)", tint: "rgba(38,38,38,0.34)" }
+                ]
+            },
+
+            // --- JACKETS (4 Items) ---
+            {
+                id: 12,
+                title: "Cropped Wool-Blend Work Jacket",
+                category: "Jackets",
+                price: 210,
+                badge: "New Arrival",
+                image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80",
+                description: "Inspired by mid-century chore coats, elevated in a double-faced Italian Melton wool blend with horn buttons.",
+                fabric: "75% Virgin Wool, 25% Polyamide",
+                fit: "Boxy Cropped Outerwear Fit",
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Noir Black", hex: "#111111", filter: "none", tint: "rgba(0,0,0,0)" },
+                    { name: "Warm Camel", hex: "#B08968", filter: "brightness(1.38) sepia(0.48) saturate(1.35) contrast(0.95)", tint: "rgba(176,137,104,0.28)" },
+                    { name: "Heather Charcoal", hex: "#52525B", filter: "brightness(1.22) contrast(0.95)", tint: "rgba(82,82,91,0.2)" }
+                ]
+            },
+            {
+                id: 13,
+                title: "Technical Water-Repellent Harrington",
+                category: "Jackets",
+                price: 185,
+                badge: "Bestseller",
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+                description: "Matte water-resistant shell with a breathable mesh lining, storm-flap collar, and concealed zippered welt pockets.",
+                fabric: "100% Recycled Technical Nylon (DWR)",
+                fit: "Regular Layering Fit",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                colors: [
+                    { name: "Sandstone", hex: "#D6CFC2", filter: "none", tint: "rgba(0,0,0,0)" },
+                    { name: "Obsidian", hex: "#18181B", filter: "brightness(0.42) contrast(1.25) saturate(0.25)", tint: "rgba(24,24,27,0.36)" },
+                    { name: "Deep Moss", hex: "#36453B", filter: "brightness(0.68) sepia(0.35) hue-rotate(75deg) saturate(1.3)", tint: "rgba(54,69,59,0.28)" },
+                    { name: "Slate Navy", hex: "#2C3E50", filter: "brightness(0.62) sepia(0.3) hue-rotate(180deg) saturate(1.35)", tint: "rgba(44,62,80,0.28)" }
+                ]
+            },
+            {
+                id: 14,
+                title: "Quilted Liner Utility Jacket",
+                category: "Jackets",
+                price: 168,
+                badge: null,
+                image: "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=800&q=80",
+                description: "Lightweight onion-quilted insulating jacket filled with recycled PrimaLoft® for transitional warmth without bulk.",
+                fabric: "100% Matte Ripstop / PrimaLoft® Fill",
+                fit: "Relaxed Fit",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                colors: [
+                    { name: "Matte Black", hex: "#1C1917", filter: "none", tint: "rgba(0,0,0,0)" },
+                    { name: "Field Olive", hex: "#4B5320", filter: "brightness(1.18) sepia(0.45) hue-rotate(52deg) saturate(1.3)", tint: "rgba(75,83,32,0.28)" },
+                    { name: "Warm Clay", hex: "#9C7A65", filter: "brightness(1.32) sepia(0.42) saturate(1.25)", tint: "rgba(156,122,101,0.26)" }
+                ]
+            },
+            {
+                id: 20,
+                title: "Structured Waxed Canvas Chore Coat",
+                category: "Jackets",
+                price: 225,
+                badge: "Editorial Pick",
+                image: "https://images.unsplash.com/photo-1559551409-dadc959f76b8?auto=format&fit=crop&w=800&q=80",
+                description: "Weatherproof 12oz Halley Stevensons waxed cotton canvas with a contrasting corduroy collar and internal storm cuffs.",
+                fabric: "100% Scottish Waxed Cotton Canvas",
+                fit: "Relaxed Outerwear Fit",
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Dark Tobacco", hex: "#5C4033", filter: "none", tint: "rgba(0,0,0,0)" },
+                    { name: "Charcoal Slate", hex: "#2E3236", filter: "saturate(0.2) brightness(0.82) contrast(1.15)", tint: "rgba(46,50,54,0.28)" },
+                    { name: "Pine Green", hex: "#283D32", filter: "hue-rotate(85deg) saturate(1.1) brightness(0.85)", tint: "rgba(40,61,50,0.28)" }
+                ]
+            }
+        ];
+
+        const CATEGORIES = ["All", "T-Shirts", "Shirts", "Hoodies", "Pants", "Jeans", "Jackets"];
+        const FREE_SHIPPING_THRESHOLD = 150;
+        const STANDARD_SHIPPING_FEE = 12;
+
+        // Application State
+        let state = {
+            selectedCategory: "All",
+            searchQuery: "",
+            sortBy: "featured",
+            cart: [], // Array of { key, id, title, price, image, size, color, qty }
+            activeModalProduct: null,
+            modalSelectedSize: "M",
+            modalSelectedColor: null,
+            modalQty: 1
+        };
+
+        // DOM References
+        const productGrid = document.getElementById("product-grid");
+        const emptyState = document.getElementById("empty-state");
+        const resultsCount = document.getElementById("results-count");
+        const desktopNav = document.getElementById("desktop-nav");
+        const mobileNavDrawer = document.getElementById("mobile-nav-drawer");
+        const categoryTabs = document.getElementById("category-tabs");
+        const sortSelect = document.getElementById("sort-select");
+        const searchInputDesktop = document.getElementById("search-input-desktop");
+        const searchInputMobile = document.getElementById("search-input-mobile");
+        const clearSearchDesktop = document.getElementById("clear-search-desktop");
+
+        // Modal Elements
+        const productModal = document.getElementById("product-modal");
+        const modalBackdrop = document.getElementById("modal-backdrop");
+        const closeModalBtn = document.getElementById("close-modal-btn");
+
+        // Cart Elements
+        const cartDrawer = document.getElementById("cart-drawer");
+        const cartBackdrop = document.getElementById("cart-backdrop");
+        const openCartBtn = document.getElementById("open-cart-btn");
+        const closeCartBtn = document.getElementById("close-cart-btn");
+        const cartBadge = document.getElementById("cart-badge");
+        const cartItemsContainer = document.getElementById("cart-items-container");
+        const checkoutBtn = document.getElementById("checkout-btn");
+
+        // Checkout Confirmation Modal
+        const checkoutModal = document.getElementById("checkout-modal");
+        const closeCheckoutModalBtn = document.getElementById("close-checkout-modal-btn");
+
+        /**
+         * Initialize Navigation, Category Tabs, Event Listeners & Render
+         */
+        function init() {
+            // Load persisted cart if available
+            try {
+                const savedCart = localStorage.getItem("vp_clothing_cart");
+                if (savedCart) {
+                    state.cart = JSON.parse(savedCart);
+                }
+            } catch (e) {
+                console.warn("Local storage unavailable", e);
+            }
+
+            renderNavigation();
+            renderProducts();
+            updateCartUI();
+            bindEvents();
+        }
+
+        /**
+         * Render Desktop Nav, Mobile Nav, and Catalog Filter Tabs
+         */
+        function renderNavigation() {
+            // Desktop Header Links
+            desktopNav.innerHTML = CATEGORIES.map(cat => {
+                const isActive = state.selectedCategory === cat;
+                return `
+                    <button 
+                        onclick="setCategory('${cat}')"
+                        class="px-3 py-1.5 rounded-full text-sm font-medium transition ${
+                            isActive 
+                                ? "bg-brand-black text-white" 
+                                : "text-stone-600 hover:text-brand-black hover:bg-stone-100"
+                        }">
+                        ${cat}
+                    </button>
+                `;
+            }).join("");
+
+            // Mobile Drawer Links
+            mobileNavDrawer.innerHTML = CATEGORIES.map(cat => {
+                const isActive = state.selectedCategory === cat;
+                return `
+                    <button 
+                        onclick="setCategory('${cat}'); toggleMobileMenu(false);"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between transition ${
+                            isActive 
+                                ? "bg-brand-black text-white" 
+                                : "text-stone-700 hover:bg-stone-100"
+                        }">
+                        <span>${cat}</span>
+                        ${isActive ? '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>' : ''}
+                    </button>
+                `;
+            }).join("");
+
+            // Catalog Section Filter Pills
+            categoryTabs.innerHTML = CATEGORIES.map(cat => {
+                const isActive = state.selectedCategory === cat;
+                return `
+                    <button 
+                        onclick="setCategory('${cat}')"
+                        class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition ${
+                            isActive 
+                                ? "bg-brand-black text-white border-brand-black" 
+                                : "bg-white text-stone-700 border-stone-200 hover:border-brand-black"
+                        }">
+                        ${cat}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        /**
+         * Filter, Sort & Render Product Grid
+         */
+        function renderProducts() {
+            let filtered = PRODUCTS.filter(item => {
+                const matchesCategory = state.selectedCategory === "All" || item.category === state.selectedCategory;
+                const q = state.searchQuery.trim().toLowerCase();
+                const matchesSearch = !q || 
+                    item.title.toLowerCase().includes(q) || 
+                    item.category.toLowerCase().includes(q) ||
+                    item.description.toLowerCase().includes(q);
+                return matchesCategory && matchesSearch;
+            });
+
+            // Apply Sorting
+            if (state.sortBy === "price-asc") {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (state.sortBy === "price-desc") {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            // Update Count Label
+            const categoryText = state.selectedCategory === "All" ? "all categories" : state.selectedCategory;
+            resultsCount.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'piece' : 'pieces'} in ${categoryText}`;
+
+            if (filtered.length === 0) {
+                productGrid.classList.add("hidden");
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            productGrid.classList.remove("hidden");
+            emptyState.classList.add("hidden");
+
+            productGrid.innerHTML = filtered.map(product => {
+                const swatchesHTML = product.colors.map(color => `
+                    <span 
+                        title="${color.name}" 
+                        class="w-3.5 h-3.5 rounded-full border border-stone-300 shadow-2xs inline-block" 
+                        style="background-color: ${color.hex};">
+                    </span>
+                `).join("");
+
+                const badgeHTML = product.badge ? `
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/95 text-brand-black shadow-xs backdrop-blur-xs">
+                        ${product.badge}
+                    </span>
+                ` : "";
+
+                return `
+                    <article class="group flex flex-col cursor-pointer" onclick="openProductModal(${product.id})">
+                        <!-- Image Container -->
+                        <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-stone-100 border border-stone-200/70">
+                            <img 
+                                src="${product.image}" 
+                                alt="${product.title}" 
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x750/E7E5E4/111111?text=${encodeURIComponent(product.title)}';"
+                                class="w-full h-full object-cover object-center product-img-zoom"
+                            >
+                            ${badgeHTML}
+
+                            <!-- Hover Quick Actions Overlay -->
+                            <div class="absolute inset-x-3 bottom-3 flex items-center gap-2 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                                <button 
+                                    type="button"
+                                    onclick="event.stopPropagation(); quickAddToCart(${product.id});"
+                                    class="flex-1 bg-brand-black/95 hover:bg-brand-black text-white text-xs font-medium py-2.5 px-3 rounded-xl shadow-md backdrop-blur-xs transition flex items-center justify-center gap-1.5">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                    </svg>
+                                    Quick Add (M)
+                                </button>
+                                <button 
+                                    type="button"
+                                    aria-label="Quick View"
+                                    onclick="event.stopPropagation(); openProductModal(${product.id});"
+                                    class="bg-white/95 hover:bg-white text-brand-black p-2.5 rounded-xl shadow-md backdrop-blur-xs transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Product Metadata -->
+                        <div class="pt-3.5 flex-1 flex flex-col justify-between space-y-1.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <p class="text-xs text-stone-500 font-medium">${product.category}</p>
+                                    <h3 class="text-sm sm:text-base font-medium text-brand-black group-hover:underline underline-offset-4 decoration-stone-400">
+                                        ${product.title}
+                                    </h3>
+                                </div>
+                                <span class="text-sm sm:text-base font-semibold text-brand-black shrink-0">
+                                    $${product.price}
+                                </span>
+                            </div>
+
+                            <!-- Swatches & Available Sizes -->
+                            <div class="pt-1 flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                    ${swatchesHTML}
+                                </div>
+                                <span class="text-[11px] text-stone-400 tracking-wide">
+                                    ${product.sizes[0]} – ${product.sizes[product.sizes.length - 1]}
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        /**
+         * Set Active Category & Re-render
+         */
+        function setCategory(category) {
+            state.selectedCategory = category;
+            renderNavigation();
+            renderProducts();
+        }
+
+        function selectCategoryAndScroll(category) {
+            setCategory(category);
+            document.getElementById("catalog-section").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function resetFilters() {
+            state.selectedCategory = "All";
+            state.searchQuery = "";
+            state.sortBy = "featured";
+            searchInputDesktop.value = "";
+            searchInputMobile.value = "";
+            sortSelect.value = "featured";
+            clearSearchDesktop.classList.add("hidden");
+            renderNavigation();
+            renderProducts();
+        }
+
+        /**
+         * Open Interactive Product Detail Modal
+         */
+        function openProductModal(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            state.activeModalProduct = product;
+            state.modalSelectedSize = product.sizes.includes("M") ? "M" : product.sizes[0];
+            state.modalSelectedColor = product.colors[0];
+            state.modalQty = 1;
+
+            // Populate Modal Fields
+            const modalImg = document.getElementById("modal-img");
+            modalImg.src = product.image;
+            modalImg.alt = product.title;
+            modalImg.style.filter = state.modalSelectedColor.filter || "none";
+            modalImg.onerror = function() {
+                this.onerror = null;
+                this.src = `https://placehold.co/600x750/E7E5E4/111111?text=${encodeURIComponent(product.title)}`;
+            };
+
+            const badgeEl = document.getElementById("modal-badge");
+            if (product.badge) {
+                badgeEl.textContent = product.badge;
+                badgeEl.classList.remove("hidden");
+            } else {
+                badgeEl.classList.add("hidden");
+            }
+
+            document.getElementById("modal-category").textContent = product.category;
+            document.getElementById("modal-title").textContent = product.title;
+            document.getElementById("modal-price").textContent = `$${product.price.toFixed(2)}`;
+            document.getElementById("modal-description").textContent = product.description;
+            document.getElementById("modal-fabric").textContent = product.fabric;
+            document.getElementById("modal-fit").textContent = product.fit;
+            document.getElementById("modal-qty-val").textContent = state.modalQty;
+
+            renderModalSelectors();
+
+            productModal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function renderModalSelectors() {
+            const product = state.activeModalProduct;
+            if (!product) return;
+
+            // Selected Color Name & Image Preview Visual Shift
+            document.getElementById("modal-selected-color-name").textContent = state.modalSelectedColor.name;
+
+            const modalImg = document.getElementById("modal-img");
+            const modalTint = document.getElementById("modal-color-tint");
+            const pillDot = document.getElementById("modal-color-pill-dot");
+            const pillText = document.getElementById("modal-color-pill-text");
+
+            if (modalImg) {
+                modalImg.style.filter = state.modalSelectedColor.filter || "none";
+            }
+            if (modalTint) {
+                const tintVal = state.modalSelectedColor.tint || "rgba(0,0,0,0)";
+                modalTint.style.backgroundColor = tintVal;
+                modalTint.style.opacity = tintVal === "rgba(0,0,0,0)" ? "0" : "1";
+            }
+            if (pillDot && pillText) {
+                pillDot.style.backgroundColor = state.modalSelectedColor.hex;
+                pillText.textContent = state.modalSelectedColor.name;
+            }
+
+            // Render Color Buttons
+            const colorsContainer = document.getElementById("modal-colors");
+            colorsContainer.innerHTML = product.colors.map((color, idx) => {
+                const isSelected = color.name === state.modalSelectedColor.name;
+                return `
+                    <button 
+                        type="button"
+                        onclick="selectModalColor(${idx})"
+                        title="${color.name}"
+                        aria-label="${color.name}"
+                        class="w-9 h-9 rounded-full flex items-center justify-center transition cursor-pointer ${
+                            isSelected ? "ring-2 ring-offset-2 ring-brand-black scale-105" : "hover:scale-105 opacity-85 hover:opacity-100"
+                        }">
+                        <span class="w-7 h-7 rounded-full border border-stone-300 shadow-2xs" style="background-color: ${color.hex};"></span>
+                    </button>
+                `;
+            }).join("");
+
+            // Render Size Buttons
+            const allSizes = ["XS", "S", "M", "L", "XL"];
+            const sizesContainer = document.getElementById("modal-sizes");
+            sizesContainer.innerHTML = allSizes.map(size => {
+                const isAvailable = product.sizes.includes(size);
+                const isSelected = state.modalSelectedSize === size;
+
+                if (!isAvailable) {
+                    return `
+                        <button type="button" disabled class="py-2.5 rounded-xl text-xs font-medium border border-stone-200 text-stone-300 bg-stone-50 cursor-not-allowed line-through">
+                            ${size}
+                        </button>
+                    `;
+                }
+
+                return `
+                    <button 
+                        type="button"
+                        onclick="selectModalSize('${size}')"
+                        class="py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                            isSelected 
+                                ? "bg-brand-black text-white border-brand-black shadow-xs" 
+                                : "bg-white text-brand-black border-stone-300 hover:border-brand-black"
+                        }">
+                        ${size}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectModalColor(index) {
+            state.modalSelectedColor = state.activeModalProduct.colors[index];
+            renderModalSelectors();
+        }
+
+        function selectModalSize(size) {
+            state.modalSelectedSize = size;
+            renderModalSelectors();
+        }
+
+        function closeProductModal() {
+            productModal.classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        /**
+         * Cart Operations: Add, Quick Add, Update Qty, Remove
+         */
+        function addToCart(product, size, colorName, qty = 1) {
+            const itemKey = `${product.id}-${size}-${colorName}`;
+            const existingIndex = state.cart.findIndex(item => item.key === itemKey);
+
+            if (existingIndex > -1) {
+                state.cart[existingIndex].qty += qty;
+            } else {
+                state.cart.push({
+                    key: itemKey,
+                    id: product.id,
+                    title: product.title,
+                    price: product.price,
+                    image: product.image,
+                    size: size,
+                    color: colorName,
+                    qty: qty
+                });
+            }
+
+            saveCart();
+            updateCartUI();
+            showToast(`Added ${product.title} (${size}) to bag`);
+        }
+
+        function quickAddToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+            const defaultSize = product.sizes.includes("M") ? "M" : product.sizes[0];
+            const defaultColor = product.colors[0].name;
+            addToCart(product, defaultSize, defaultColor, 1);
+            openCartDrawer();
+        }
+
+        function updateCartItemQty(key, delta) {
+            const idx = state.cart.findIndex(item => item.key === key);
+            if (idx === -1) return;
+
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) {
+                state.cart.splice(idx, 1);
+            }
+
+            saveCart();
+            updateCartUI();
+        }
+
+        function removeCartItem(key) {
+            state.cart = state.cart.filter(item => item.key !== key);
+            saveCart();
+            updateCartUI();
+        }
+
+        function saveCart() {
+            try {
+                localStorage.setItem("vp_clothing_cart", JSON.stringify(state.cart));
+            } catch (e) {
+                // Ignore storage errors in restricted environments
+            }
+        }
+
+        /**
+         * Update Shopping Cart Badge, Drawer Items & Totals
+         */
+        function updateCartUI() {
+            const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            // Header Badge
+            cartBadge.textContent = totalItems;
+            cartBadge.classList.add("scale-110");
+            setTimeout(() => cartBadge.classList.remove("scale-110"), 180);
+
+            // Drawer Header Count
+            document.getElementById("drawer-count-label").textContent = `(${totalItems} ${totalItems === 1 ? 'item' : 'items'})`;
+
+            // Free Shipping Progress Bar
+            const shippingStatusText = document.getElementById("shipping-status-text");
+            const shippingProgressBar = document.getElementById("shipping-progress-bar");
+            const progressPct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+            shippingProgressBar.style.width = `${progressPct}%`;
+
+            if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+                shippingStatusText.innerHTML = `<span class="text-emerald-700 font-semibold">✓ You've unlocked complimentary express shipping!</span>`;
+                shippingProgressBar.classList.replace("bg-brand-black", "bg-emerald-600");
+            } else {
+                const remaining = (FREE_SHIPPING_THRESHOLD - subtotal).toFixed(2);
+                shippingStatusText.innerHTML = `Add <span class="font-semibold">$${remaining}</span> more for complimentary express shipping`;
+                shippingProgressBar.classList.replace("bg-emerald-600", "bg-brand-black");
+            }
+
+            // Render Cart Items List
+            if (state.cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-16">
+                        <div class="w-14 h-14 rounded-full bg-stone-100 flex items-center justify-center text-stone-400 mb-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                            </svg>
+                        </div>
+                        <p class="text-base font-medium text-brand-black">Your shopping bag is empty</p>
+                        <p class="text-xs text-stone-500 mt-1 max-w-xs">Explore our latest t-shirts, selvedge denim, and outerwear to build your wardrobe.</p>
+                        <button onclick="closeCartDrawer()" class="mt-5 px-5 py-2.5 bg-brand-black text-white text-xs font-medium rounded-full hover:bg-neutral-800 transition">
+                            Continue Shopping
+                        </button>
+                    </div>
+                `;
+                document.getElementById("cart-subtotal").textContent = "$0.00";
+                document.getElementById("cart-shipping").textContent = "$0.00";
+                document.getElementById("cart-total").textContent = "$0.00";
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+
+            cartItemsContainer.innerHTML = state.cart.map(item => `
+                <div class="py-4 flex gap-4">
+                    <img 
+                        src="${item.image}" 
+                        alt="${item.title}" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/160x200/E7E5E4/111111?text=VP';"
+                        class="w-20 h-24 rounded-xl object-cover bg-stone-100 border border-stone-200 shrink-0"
+                    >
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="text-sm font-medium text-brand-black leading-snug">${item.title}</h4>
+                                <button onclick="removeCartItem('${item.key}')" aria-label="Remove item" class="text-stone-400 hover:text-red-600 transition p-0.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <p class="text-xs text-stone-500 mt-0.5">${item.color} &nbsp;•&nbsp; Size ${item.size}</p>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2">
+                            <!-- Quantity Stepper -->
+                            <div class="inline-flex items-center border border-stone-200 rounded-full bg-stone-50">
+                                <button onclick="updateCartItemQty('${item.key}', -1)" class="w-7 h-7 flex items-center justify-center text-stone-600 hover:text-brand-black text-xs font-semibold">−</button>
+                                <span class="px-2 text-xs font-semibold text-brand-black">${item.qty}</span>
+                                <button onclick="updateCartItemQty('${item.key}', 1)" class="w-7 h-7 flex items-center justify-center text-stone-600 hover:text-brand-black text-xs font-semibold">+</button>
+                            </div>
+
+                            <span class="text-sm font-semibold text-brand-black">$${(item.price * item.qty).toFixed(2)}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+
+            // Totals Calculation
+            const shippingCost = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
+            const finalTotal = subtotal + shippingCost;
+
+            document.getElementById("cart-subtotal").textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById("cart-shipping").textContent = shippingCost === 0 ? "FREE" : `$${shippingCost.toFixed(2)}`;
+            document.getElementById("cart-total").textContent = `$${finalTotal.toFixed(2)}`;
+        }
+
+        function openCartDrawer() {
+            cartDrawer.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeCartDrawer() {
+            cartDrawer.classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        /**
+         * Simulated Checkout Flow
+         */
+        function handleCheckout() {
+            if (state.cart.length === 0) return;
+
+            const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const shippingCost = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
+            const totalPaid = (subtotal + shippingCost).toFixed(2);
+            const orderNum = "VP-" + Math.floor(10000 + Math.random() * 90000);
+
+            document.getElementById("order-confirmation-details").innerHTML = `
+                Your order <span class="font-semibold text-brand-black">#${orderNum}</span> has been received and is being prepared for dispatch.
+            `;
+            document.getElementById("checkout-paid-total").textContent = `$${totalPaid}`;
+
+            // Clear Cart
+            state.cart = [];
+            saveCart();
+            updateCartUI();
+
+            closeCartDrawer();
+            checkoutModal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        /**
+         * Toast Feedback
+         */
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById("toast-notification");
+            document.getElementById("toast-message").textContent = message;
+            toast.classList.remove("opacity-0", "translate-y-3");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-3");
+            }, 2600);
+        }
+
+        function toggleMobileMenu(forceState) {
+            const isHidden = mobileNavDrawer.classList.contains("hidden");
+            const shouldShow = typeof forceState === "boolean" ? forceState : isHidden;
+            mobileNavDrawer.classList.toggle("hidden", !shouldShow);
+        }
+
+        /**
+         * Live Dynamic Welcome Entrance Controller
+         */
+        function initWelcomeEntrance() {
+            const overlay = document.getElementById("welcome-overlay");
+            const enterBtn = document.getElementById("enter-store-btn");
+            const progressBar = document.getElementById("welcome-progress-bar");
+            const dateTimeEl = document.getElementById("welcome-live-datetime");
+            const greetingEl = document.getElementById("welcome-greeting-text");
+
+            if (!overlay) return;
+
+            // Lock scroll while welcome intro is active
+            document.body.style.overflow = "hidden";
+
+            // Dynamic Time-of-Day Greeting & Live Clock
+            const now = new Date();
+            const hour = now.getHours();
+            let greetingPrefix = "Good evening";
+            if (hour < 12) greetingPrefix = "Good morning";
+            else if (hour < 18) greetingPrefix = "Good afternoon";
+
+            if (greetingEl) {
+                greetingEl.textContent = `${greetingPrefix} — welcome to the VP Clothing Autumn / Winter '26 digital flagship. Explore 20 architectural pieces crafted in organic jersey, selvedge denim, and weather-sealed outerwear.`;
+            }
+
+            const updateClock = () => {
+                const d = new Date();
+                const formatted = d.toLocaleDateString("en-US", {
+                    weekday: "short",
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric"
+                }) + " • " + d.toLocaleTimeString("en-US", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit"
+                });
+                if (dateTimeEl) dateTimeEl.textContent = formatted;
+            };
+            updateClock();
+            const clockInterval = setInterval(updateClock, 1000);
+
+            let dismissed = false;
+            const dismissWelcome = () => {
+                if (dismissed) return;
+                dismissed = true;
+                clearInterval(clockInterval);
+                clearInterval(progressInterval);
+                overlay.classList.add("welcome-overlay-exit");
+                document.body.style.overflow = "";
+                setTimeout(() => {
+                    overlay.remove();
+                }, 750);
+            };
+
+            enterBtn.addEventListener("click", dismissWelcome);
+
+            // Smooth 3.4-second auto-progress reveal
+            let progress = 0;
+            const stepMs = 40;
+            const durationMs = 3400;
+            const progressInterval = setInterval(() => {
+                progress += (stepMs / durationMs) * 100;
+                if (progressBar) progressBar.style.width = `${Math.min(100, progress)}%`;
+                if (progress >= 100) {
+                    dismissWelcome();
+                }
+            }, stepMs);
+        }
+
+        /**
+         * Bind All UI Event Listeners
+         */
+        function bindEvents() {
+            // Mobile Menu & Search Toggles
+            document.getElementById("mobile-menu-btn").addEventListener("click", () => toggleMobileMenu());
+            document.getElementById("mobile-search-toggle").addEventListener("click", () => {
+                const bar = document.getElementById("mobile-search-bar");
+                bar.classList.toggle("hidden");
+                if (!bar.classList.contains("hidden")) searchInputMobile.focus();
+            });
+
+            // Live Search Inputs
+            searchInputDesktop.addEventListener("input", (e) => {
+                state.searchQuery = e.target.value;
+                searchInputMobile.value = e.target.value;
+                clearSearchDesktop.classList.toggle("hidden", !e.target.value);
+                renderProducts();
+            });
+
+            clearSearchDesktop.addEventListener("click", () => {
+                state.searchQuery = "";
+                searchInputDesktop.value = "";
+                searchInputMobile.value = "";
+                clearSearchDesktop.classList.add("hidden");
+                renderProducts();
+            });
+
+            searchInputMobile.addEventListener("input", (e) => {
+                state.searchQuery = e.target.value;
+                searchInputDesktop.value = e.target.value;
+                clearSearchDesktop.classList.toggle("hidden", !e.target.value);
+                renderProducts();
+            });
+
+            // Sort Dropdown
+            sortSelect.addEventListener("change", (e) => {
+                state.sortBy = e.target.value;
+                renderProducts();
+            });
+
+            // Product Modal Controls
+            closeModalBtn.addEventListener("click", closeProductModal);
+            modalBackdrop.addEventListener("click", closeProductModal);
+
+            document.getElementById("modal-qty-dec").addEventListener("click", () => {
+                if (state.modalQty > 1) {
+                    state.modalQty--;
+                    document.getElementById("modal-qty-val").textContent = state.modalQty;
+                }
+            });
+
+            document.getElementById("modal-qty-inc").addEventListener("click", () => {
+                if (state.modalQty < 10) {
+                    state.modalQty++;
+                    document.getElementById("modal-qty-val").textContent = state.modalQty;
+                }
+            });
+
+            document.getElementById("modal-add-to-cart-btn").addEventListener("click", () => {
+                if (!state.activeModalProduct) return;
+                addToCart(
+                    state.activeModalProduct,
+                    state.modalSelectedSize,
+                    state.modalSelectedColor.name,
+                    state.modalQty
+                );
+                closeProductModal();
+                openCartDrawer();
+            });
+
+            // Cart Drawer Controls
+            openCartBtn.addEventListener("click", openCartDrawer);
+            closeCartBtn.addEventListener("click", closeCartDrawer);
+            cartBackdrop.addEventListener("click", closeCartDrawer);
+
+            // Checkout Flow
+            checkoutBtn.addEventListener("click", handleCheckout);
+            closeCheckoutModalBtn.addEventListener("click", () => {
+                checkoutModal.classList.add("hidden");
+                document.body.style.overflow = "";
+            });
+
+            // Escape Key Closes Active Modals/Drawers
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    closeProductModal();
+                    closeCartDrawer();
+                    checkoutModal.classList.add("hidden");
+                    document.body.style.overflow = "";
+                }
+            });
+        }
+
+        // Boot Application
+        window.addEventListener("DOMContentLoaded", () => {
+            initWelcomeEntrance();
+            init();
+        });
+    </script>
+</body>
+</html>
